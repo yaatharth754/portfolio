@@ -13,7 +13,7 @@ import ProjectDetailModal from './components/ProjectDetailModal';
 import type { Project } from './data/projects';
 import { useClickFX } from './hooks/useClickFX';
 import { useScrollDepth } from './hooks/useScrollDepth';
-import CustomCursor from './components/CustomCursor';
+import GlowCursorLayer from './components/GlowCursorLayer';
 import QuoteCard from './components/QuoteCard';
 
 export default function App() {
@@ -29,7 +29,7 @@ export default function App() {
       </a>
 
       <ScrollProgress />
-      <CustomCursor />
+      <GlowCursorLayer />
       <Navbar />
 
       <main id="main-content" tabIndex={-1}>

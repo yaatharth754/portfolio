@@ -1,7 +1,7 @@
 import { animate } from 'animejs';
 import { useEffect, useRef } from 'react';
 import { Sparkle } from 'lucide-react';
-import AngelLogo from './AngelLogo';
+import CrystalizedBall from './CrystalizedBall';
 import { profile } from '../data/profile';
 import { popElement } from '../lib/motion';
 import { showQuote } from '../lib/quote';
@@ -16,14 +16,14 @@ const headlineLines = [
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
 
-  /* Keep the emblem the same height as the headline block ("Building" top →
-     "Through Code." bottom) on the two-column desktop layout. */
+  /* Keep the emblem the same height as the full left text block (headline plus
+     support copy) on the two-column desktop layout. */
   useEffect(() => {
     const root = heroRef.current;
     if (!root) return;
-    const headline = root.querySelector<HTMLElement>('.hero__headline');
+    const block = root.querySelector<HTMLElement>('.hero__headline-wrap');
     const grid = root.querySelector<HTMLElement>('.hero__grid');
-    if (!headline || !grid) return;
+    if (!block || !grid) return;
 
     const desktop = window.matchMedia('(min-width: 981px)');
     const apply = () => {
@@ -32,7 +32,7 @@ export default function Hero() {
         root.style.removeProperty('--emblem-offset');
         return;
       }
-      const box = headline.getBoundingClientRect();
+      const box = block.getBoundingClientRect();
       const row = grid.getBoundingClientRect();
       root.style.setProperty('--emblem-size', `${Math.round(box.height)}px`);
       root.style.setProperty('--emblem-offset', `${Math.round(box.top - row.top)}px`);
@@ -42,7 +42,7 @@ export default function Hero() {
     const frame = window.requestAnimationFrame(apply);
     const settle = window.setTimeout(apply, 350);
     const observer = new ResizeObserver(apply);
-    observer.observe(headline);
+    observer.observe(block);
     observer.observe(grid);
     window.addEventListener('resize', apply);
     desktop.addEventListener('change', apply);
@@ -134,7 +134,25 @@ export default function Hero() {
                 showQuote(rect.left + rect.width / 2, rect.top + rect.height / 2);
               }}
             >
-              <AngelLogo variant="full" title="Static metallic silver Y with a glowing red halo" />
+              <CrystalizedBall
+                className="hero__crystal"
+                preset="plasma"
+                color="#05ff3b"
+                size={0.82}
+                crackle={1}
+                fill={0.85}
+                interactive
+                hoverStrength={1}
+                strands={5}
+                flares={0.6}
+                glow={1.5}
+                sparks={0.7}
+                motion="fall"
+                particleShape="round"
+                depth={0.55}
+                haze={1.5}
+                dustSpeed={1.15}
+              />
             </div>
           </aside>
         </div>

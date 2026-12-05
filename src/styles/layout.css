@@ -754,14 +754,18 @@
   height: 100%;
 }
 
+.hero__emblem .hero__crystal {
+  transform: translate(-2cm, -1cm);
+}
+
 .hero__aside {
   align-self: stretch;
   align-items: center;
   justify-content: center;
 }
 
-/* Desktop: the emblem is sized to the headline block and aligned with the
-   "Building" top line and the "Through Code." bottom line. */
+/* Desktop: the emblem is sized to the full left text block and aligned with its
+   top and bottom edges. */
 @media (min-width: 981px) {
   .hero__aside {
     align-self: start;
@@ -769,8 +773,8 @@
   }
 
   .hero__emblem {
-    width: min(var(--emblem-size, 390px), 440px);
-    height: min(var(--emblem-size, 390px), 440px);
+    width: min(var(--emblem-size, 390px), 560px);
+    height: min(var(--emblem-size, 390px), 560px);
     aspect-ratio: auto;
   }
 }
