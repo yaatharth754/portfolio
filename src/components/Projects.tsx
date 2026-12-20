@@ -32,7 +32,7 @@ export default function Projects({
         <Reveal className="projects__footnote">
           <span className="projects__footnote-mark" aria-hidden="true">✦</span>
           <p>
-            Three projects, each built end-to-end. Open a card for the problem,
+            Four projects, each built end-to-end. Open a card for the problem,
             the build, and the verified live links.
           </p>
         </Reveal>

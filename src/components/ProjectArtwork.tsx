@@ -1,7 +1,7 @@
 import { memo } from 'react';
 
 type ProjectArtworkProps = {
-  art: 'face' | 'pose' | 'docs';
+  art: 'face' | 'pose' | 'docs' | 'voice';
   id: string;
 };
 
@@ -20,14 +20,27 @@ function ProjectArtwork({ art, id }: ProjectArtworkProps) {
         {art === 'face' ? <FaceArt /> : null}
         {art === 'pose' ? <PoseArt /> : null}
         {art === 'docs' ? <DocsArt /> : null}
+        {art === 'voice' ? <VoiceArt /> : null}
         <text x="28" y="278" className="project-art__label">
-          {art === 'face' ? 'IDENTITY / FACE + VOICE' : art === 'pose' ? 'POSE / 30 FPS' : 'RETRIEVE / GENERATE'}
+          {art === 'face'
+            ? 'IDENTITY / FACE + VOICE'
+            : art === 'pose'
+              ? 'POSE / 30 FPS'
+              : art === 'voice'
+                ? 'VOICE / COUNTER'
+                : 'RETRIEVE / GENERATE'}
         </text>
         <text x="532" y="278" textAnchor="end" className="project-art__label">
-          {art === 'face' ? '98% ACC.' : art === 'pose' ? 'REAL-TIME' : 'RAG / 01'}
+          {art === 'face'
+            ? '98% ACC.'
+            : art === 'pose'
+              ? 'REAL-TIME'
+              : art === 'voice'
+                ? 'TOP 500 FINALIST'
+                : 'RAG / 01'}
         </text>
       </svg>
-      {art === 'face' ? <span className="project-art__scan" /> : null}
+      {art === 'face' || art === 'voice' ? <span className="project-art__scan" /> : null}
     </div>
   );
 }
@@ -176,6 +189,86 @@ function DocsArt() {
       </g>
       <text x="353" y="140" className="project-art__label">CONTEXT WINDOW</text>
       <text x="353" y="304" className="project-art__label">TOP-K / 04</text>
+    </g>
+  );
+}
+
+function VoiceArt() {
+  const leftBars = [18, 34, 54, 28, 64, 42, 72, 36, 50, 22];
+  const rightBars = [24, 48, 32, 66, 40, 58, 30, 52, 36, 16];
+
+  return (
+    <g>
+      <g stroke="rgba(255,255,255,0.14)" strokeWidth="0.8" fill="none">
+        <circle cx="280" cy="138" r="96" strokeDasharray="2 8" />
+        <circle cx="280" cy="138" r="128" strokeDasharray="1 10" />
+        <path d="M56 138 H504" opacity="0.5" />
+      </g>
+
+      <g>
+        {leftBars.map((height, index) => (
+          <rect
+            key={`voice-l-${index}`}
+            x={72 + index * 16}
+            y={132 - height / 2}
+            width="6"
+            height={height}
+            rx="3"
+            fill={index % 3 === 1 ? '#05ff3b' : 'rgba(255,255,255,0.34)'}
+            opacity={index % 3 === 1 ? 0.85 : 1}
+          />
+        ))}
+        {rightBars.map((height, index) => (
+          <rect
+            key={`voice-r-${index}`}
+            x={332 + index * 16}
+            y={132 - height / 2}
+            width="6"
+            height={height}
+            rx="3"
+            fill={index % 4 === 2 ? '#05ff3b' : 'rgba(255,255,255,0.34)'}
+            opacity={index % 4 === 2 ? 0.85 : 1}
+          />
+        ))}
+      </g>
+
+      <g stroke="rgba(244,166,193,0.65)" strokeWidth="1" fill="none" strokeLinecap="round">
+        <path d="M236 108 Q224 132 236 156" />
+        <path d="M222 94 Q202 132 222 170" opacity="0.5" />
+        <path d="M324 108 Q336 132 324 156" />
+        <path d="M338 94 Q358 132 338 170" opacity="0.5" />
+      </g>
+
+      <g>
+        <rect
+          x="262"
+          y="58"
+          width="36"
+          height="78"
+          rx="18"
+          fill="rgba(244,166,193,0.1)"
+          stroke="rgba(244,166,193,0.85)"
+          strokeWidth="1.2"
+        />
+        <g stroke="rgba(255,255,255,0.28)" strokeWidth="0.8" fill="none">
+          <path d="M270 76 H290 M270 86 H290 M270 96 H290 M270 106 H290" />
+        </g>
+        <g stroke="rgba(255,255,255,0.55)" strokeWidth="1.1" fill="none" strokeLinecap="round">
+          <path d="M242 112 C242 162 318 162 318 112" />
+          <path d="M280 154 V190 M254 192 H306" />
+        </g>
+        <circle cx="280" cy="192" r="3" fill="#05ff3b" />
+      </g>
+
+      <g className="project-art__nodes" fill="none" stroke="rgba(5,255,59,0.45)" strokeWidth="0.8">
+        <circle cx="280" cy="138" r="58" />
+      </g>
+
+      <text x="64" y="62" className="project-art__label">VOICE / HINGLISH</text>
+      <text x="496" y="62" textAnchor="end" className="project-art__label">
+        SCALER × WISPR FLOW
+      </text>
+      <circle cx="64" cy="72" r="2.6" fill="#05ff3b" />
     </g>
   );
 }

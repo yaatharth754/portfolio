@@ -84,7 +84,7 @@ export default function Experience() {
 
             <Reveal className="experience__certs" delay={0.1}>
               <div className="experience__certs-head">
-                <span className="micro-label">Continued learning</span>
+                <span className="micro-label">Certifications &amp; achievements</span>
                 <span className="experience__certs-count">
                   {certifications.length.toString().padStart(2, '0')}
                 </span>

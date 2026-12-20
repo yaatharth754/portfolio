@@ -664,18 +664,6 @@
   }
 }
 
-.hero__coordinates {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-}
-
-.hero__coordinates-rule {
-  width: 26px;
-  height: 1px;
-  background: var(--line);
-}
-
 .hero__folio {
   color: var(--faint);
 }

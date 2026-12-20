@@ -164,11 +164,6 @@ export default function Hero() {
             </span>
             <span>Scroll to explore</span>
           </a>
-          <div className="hero__coordinates" aria-hidden="true">
-            <span>23.0225° N</span>
-            <span className="hero__coordinates-rule" />
-            <span>72.5714° E</span>
-          </div>
           <span className="hero__folio" aria-hidden="true">PORTFOLIO / 2026</span>
         </div>
       </div>

@@ -16,7 +16,7 @@ export type Project = {
   stack: string[];
   contribution: string;
   links: ProjectLink[];
-  art: 'face' | 'pose' | 'docs';
+  art: 'face' | 'pose' | 'docs' | 'voice';
 };
 
 /**
@@ -26,8 +26,50 @@ export type Project = {
  */
 export const projects: Project[] = [
   {
-    id: 'snapclass',
+    id: 'digivoice',
     index: '01',
+    title: 'DigiVoice',
+    category: 'Voice AI · Retail',
+    year: 'Top 500 Finalist · Scaler × Wispr Flow',
+    summary:
+      'A voice-first counter for kirana stores — run carts, queues, invoices, and sales insights just by speaking.',
+    description:
+      'DigiVoice is a voice-first billing and shop-management counter built for Indian kirana stores. Shopkeepers can speak naturally in English, Hindi, or Hinglish to build carts, manage the queue, generate invoices, and ask for sales insights, while a live dashboard keeps stock, revenue, and daily priorities in view.',
+    problem:
+      'A kirana counter is fast, crowded, and hands-busy. Touch-first POS screens pull the shopkeeper’s attention away from the customer, and small shops do not have time to learn heavy billing software. DigiVoice makes voice the primary interface so routine counter work happens hands-free, in the language the shop already speaks.',
+    features: [
+      'Top 500 finalist in the Scaler × Wispr Flow “India Runs on Voice” hackathon',
+      'Voice console in English, Hindi, and Hinglish — “do kilo basmati chawal add karo” or “aaj kitna becha?”',
+      'Live counter with up to five active carts and spoken cart edits',
+      'Priority queue with urgent, high, and normal waiting orders',
+      'Invoices with cash, UPI, and card totals plus a daily sales briefing',
+      'Catalogue health, low-stock alerts, reorder hints, and best sellers',
+      'Revenue trends, category mix, and daily sales goals',
+      'Voice command log and a browser-local public demo shop',
+    ],
+    stack: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Radix UI',
+      'Web Speech API',
+      'MediaRecorder',
+      'Groq Whisper',
+      'Lucide',
+    ],
+    contribution:
+      'I designed and built DigiVoice end-to-end: microphone capture, transcription and voice-to-action routing with Groq Whisper, the counter and cart workflow, priority queue, invoicing, inventory and analytics dashboard, and a public demo shop. DigiVoice was selected as a Top 500 finalist in the Scaler × Wispr Flow “India Runs on Voice” hackathon.',
+    links: [
+      { label: 'Live application', href: 'https://digivoice-v2.vercel.app/' },
+      { label: 'Try the demo shop', href: 'https://digivoice-v2.vercel.app/demo' },
+      { label: 'Demo video', href: 'https://youtu.be/9eTvOBvbWsY' },
+    ],
+    art: 'voice',
+  },
+  {
+    id: 'snapclass',
+    index: '02',
     title: 'SnapClass',
     category: 'Computer Vision · Biometrics',
     year: 'AI Attendance',
@@ -66,7 +108,7 @@ export const projects: Project[] = [
   },
   {
     id: 'ai-gym-coach',
-    index: '02',
+    index: '03',
     title: 'AI Gym Coach',
     category: 'Real-time Vision · Voice AI',
     year: 'Movement',
@@ -107,7 +149,7 @@ export const projects: Project[] = [
   },
   {
     id: 'rag-studio',
-    index: '03',
+    index: '04',
     title: 'RAG Studio',
     category: 'Generative AI · Retrieval',
     year: 'Documents',

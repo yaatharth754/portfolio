@@ -114,17 +114,30 @@ export default function ProjectCarousel({ onSelectProject }: ProjectCarouselProp
 
         {projects.map((project, index) => {
           const offset = (index - activeIndex + projects.length) % projects.length;
-          const signed = offset === 0 ? 0 : offset === 1 ? 1 : -1;
-          const isActive = signed === 0;
+          const isActive = offset === 0;
+          /* With an even number of projects, the slide directly opposite the
+             active one has no natural side. Tuck it behind the active card
+             instead of stacking it on top of the neighbouring side card. */
+          const isOpposite = projects.length % 2 === 0 && offset === projects.length / 2;
+          const signed = isActive ? 0 : offset < projects.length / 2 ? 1 : -1;
           const sideX = isMobile ? 72 : 56;
-          const target = {
-            x: signed === 0 ? '0%' : signed > 0 ? `${sideX}%` : `-${sideX}%`,
-            scale: signed === 0 ? 1 : isMobile ? 0.76 : 0.8,
-            rotateY: signed === 0 ? 0 : signed > 0 ? -19 : 19,
-            rotateZ: signed === 0 ? 0 : signed > 0 ? 5 : -5,
-            opacity: signed === 0 ? 1 : isMobile ? 0.38 : 0.48,
-            zIndex: signed === 0 ? 30 : signed > 0 ? 20 : 10,
-          };
+          const target = isOpposite
+            ? {
+                x: '0%',
+                scale: 0.7,
+                rotateY: 0,
+                rotateZ: 0,
+                opacity: 0,
+                zIndex: 1,
+              }
+            : {
+                x: signed === 0 ? '0%' : signed > 0 ? `${sideX}%` : `-${sideX}%`,
+                scale: signed === 0 ? 1 : isMobile ? 0.76 : 0.8,
+                rotateY: signed === 0 ? 0 : signed > 0 ? -19 : 19,
+                rotateZ: signed === 0 ? 0 : signed > 0 ? 5 : -5,
+                opacity: signed === 0 ? 1 : isMobile ? 0.38 : 0.48,
+                zIndex: signed === 0 ? 30 : signed > 0 ? 20 : 10,
+              };
 
           return (
             <div
@@ -142,6 +155,7 @@ export default function ProjectCarousel({ onSelectProject }: ProjectCarouselProp
                     : { duration: 0.95, ease: [0.22, 1, 0.36, 1] }
                 }
                 aria-label={`${project.title} — ${project.category}`}
+                aria-hidden={isOpposite || undefined}
                 aria-roledescription="slide"
                 style={{ transformStyle: 'preserve-3d' }}
               >

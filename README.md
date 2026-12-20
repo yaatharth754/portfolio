@@ -47,6 +47,7 @@ better questions and turn what I learn into software that earns its place.
 
 | Project | What it does | Built with | Live |
 | --- | --- | --- | --- |
+| **DigiVoice** | Voice-first kirana counter — run carts, queue, invoices, and sales insights by speaking English, Hindi, or Hinglish. **Top 500 finalist** at the Scaler × Wispr Flow “India Runs on Voice” hackathon. | Next.js, React, TypeScript, Tailwind CSS, Radix UI, Web Speech API, MediaRecorder, Groq Whisper | [App](https://digivoice-v2.vercel.app/) · [Demo](https://digivoice-v2.vercel.app/demo) |
 | **SnapClass** | AI attendance that verifies identity with face **and** voice biometrics. Reached 98% accuracy and cut manual tracking time by 80%. | Python, Streamlit, OpenCV, dlib, Resemblyzer, Librosa, Scikit-learn, Supabase | [App](https://snapclass-yb.streamlit.app/) · [Landing](https://snapclass-yb-landingpage.vercel.app/) |
 | **AI Gym Coach** | Real-time fitness coach that reads movement through a webcam and talks you through the set. 30+ FPS pose estimation, 25% lower inference latency. | Python, Streamlit, OpenCV, MediaPipe, TTS, Supabase | [App](https://yb-ai-gym-coach.streamlit.app/) · [Landing](https://yb-ai-gym-coach-landingpage.netlify.app/) |
 | **RAG Studio** | Document Q&A that retrieves evidence first, then lets a Groq-hosted LLM answer from it. | Python, Streamlit, LangChain, Hugging Face Embeddings, ChromaDB, Groq | [App](https://rag-yb.streamlit.app/) |

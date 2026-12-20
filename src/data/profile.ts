@@ -155,9 +155,14 @@ export type Certification = {
 
 export const certifications: Certification[] = [
   {
-    title: 'Oracle Certified AI Foundations Associate',
-    issuer: 'Oracle',
-    date: 'August 2025',
+    title: 'Top 500 Finalist — Scaler × Wispr Flow Hackathon',
+    issuer: 'Scaler × Wispr Flow',
+    date: 'December 2026',
+  },
+  {
+    title: 'Apna College Prime — AI & Machine Learning',
+    issuer: 'Apna College',
+    date: 'June 2026',
   },
   {
     title: 'Oracle Certified Generative AI Professional',
@@ -170,15 +175,27 @@ export const certifications: Certification[] = [
     date: 'September 2025',
   },
   {
-    title: 'Apna College Prime — AI & Machine Learning',
-    issuer: 'Apna College',
-    date: 'June 2026',
+    title: 'Oracle Certified AI Foundations Associate',
+    issuer: 'Oracle',
+    date: 'August 2025',
   },
 ];
 
 export const languages = ['English', 'Hindi', 'Gujarati', 'Marathi'];
 
 export const practicalExperience = [
+  {
+    period: 'Hackathon finalist · December 2026',
+    role: 'Voice AI · Retail Operations',
+    project: 'DigiVoice',
+    description:
+      'Developed a voice-first AI assistant that simplifies daily kirana store operations through natural language commands.',
+    highlights: [
+      'Secured a place among the Top 500 Finalists at the Scaler × Wispr Flow Hackathon',
+      'Implemented voice-based workflows for inventory management, billing, customer records, and sales tracking',
+      'Built with Next.js, TypeScript, Supabase, PostgreSQL, and the Web Speech API',
+    ],
+  },
   {
     period: 'Project practice',
     role: 'Computer Vision & Biometrics',

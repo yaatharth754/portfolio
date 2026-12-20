@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import GlowCursor from './GlowCursor';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
@@ -22,7 +23,9 @@ export default function GlowCursorLayer() {
 
   if (!active) return null;
 
-  return (
+  /* Portaled to <body> so the layer sits above body-level overlays like the
+     project modal, instead of being trapped inside #root's stacking context. */
+  return createPortal(
     <GlowCursor
       className="glow-cursor--page"
       color="#05ff3b"
@@ -34,6 +37,7 @@ export default function GlowCursorLayer() {
       followSpeed={0.6}
       clickBurst
       theme="dark"
-    />
+    />,
+    document.body
   );
 }
