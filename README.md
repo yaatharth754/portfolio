@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- New brand mark (regenerated with the corrected halo). Swap this URL if the repo moves. -->
-<a href="https://your-portfolio-link.com">
+<a href="https://myselfyaatharth.vercel.app">
   <img
     src="https://raw.githubusercontent.com/yaatharth754/portfolio/main/public/icon-512.png"
     width="128"
@@ -15,7 +15,7 @@
 
 Ahmedabad, India · B.Tech CSE, expected June 2027
 
-[Email](mailto:yaatharth754@gmail.com) · [LinkedIn](https://www.linkedin.com/in/yaatharth754) · [GitHub](https://github.com/yaatharth754) · [Portfolio](https://your-portfolio-link.com)
+[Email](mailto:yaatharth754@gmail.com) · [LinkedIn](https://www.linkedin.com/in/yaatharth754) · [GitHub](https://github.com/yaatharth754) · [Portfolio](https://myselfyaatharth.vercel.app)
 
 </div>
 
@@ -47,9 +47,9 @@ better questions and turn what I learn into software that earns its place.
 
 | Project | What it does | Built with | Live |
 | --- | --- | --- | --- |
-| **DigiVoice** | Voice-first kirana counter — run carts, queue, invoices, and sales insights by speaking English, Hindi, or Hinglish. **Top 500 finalist** at the Scaler × Wispr Flow “India Runs on Voice” hackathon. | Next.js, React, TypeScript, Tailwind CSS, Radix UI, Web Speech API, MediaRecorder, Groq Whisper | [App](https://digivoice-v2.vercel.app/) · [Demo](https://digivoice-v2.vercel.app/demo) |
+| **DigiVoice** | Voice-first kirana counter — run carts, queue, invoices, and sales insights by speaking English, Hindi, or Hinglish. **Top 500 finalist** at the Scaler × Wispr Flow “India Runs on Voice” hackathon. | Next.js, React, TypeScript, Tailwind CSS, Radix UI, Supabase, PostgreSQL, Web Speech API, MediaRecorder, Groq Whisper, Lucide | [App](https://digivoice-v2.vercel.app/) · [Demo](https://digivoice-v2.vercel.app/demo) · [Video](https://youtu.be/9eTvOBvbWsY) |
 | **SnapClass** | AI attendance that verifies identity with face **and** voice biometrics. Reached 98% accuracy and cut manual tracking time by 80%. | Python, Streamlit, OpenCV, dlib, Resemblyzer, Librosa, Scikit-learn, Supabase | [App](https://snapclass-yb.streamlit.app/) · [Landing](https://snapclass-yb-landingpage.vercel.app/) |
-| **AI Gym Coach** | Real-time fitness coach that reads movement through a webcam and talks you through the set. 30+ FPS pose estimation, 25% lower inference latency. | Python, Streamlit, OpenCV, MediaPipe, TTS, Supabase | [App](https://yb-ai-gym-coach.streamlit.app/) · [Landing](https://yb-ai-gym-coach-landingpage.netlify.app/) |
+| **AI Gym Coach** | Real-time fitness coach that reads movement through a webcam and talks you through the set. 30+ FPS pose estimation, 25% lower inference latency. | Python, Streamlit, Streamlit Cloud, OpenCV, MediaPipe, TTS, Supabase | [App](https://yb-ai-gym-coach.streamlit.app/) · [Landing](https://yb-ai-gym-coach-landingpage.netlify.app/) |
 | **RAG Studio** | Document Q&A that retrieves evidence first, then lets a Groq-hosted LLM answer from it. | Python, Streamlit, LangChain, Hugging Face Embeddings, ChromaDB, Groq | [App](https://rag-yb.streamlit.app/) |
 
 ## Toolbox
@@ -70,10 +70,11 @@ Expected June 2027 · CGPA **8.85 / 10**
 
 ## Certifications
 
-- Oracle Certified AI Foundations Associate — Oracle, Aug 2025
+- Top 500 Finalist — Scaler × Wispr Flow Hackathon, Dec 2026
+- Apna College Prime — AI & Machine Learning, Jun 2026
 - Oracle Certified Generative AI Professional — Oracle, Sep 2025
 - 100 Days of Code — Python, Sep 2025
-- Apna College Prime — AI & Machine Learning, Jun 2026
+- Oracle Certified AI Foundations Associate — Oracle, Aug 2025
 
 ## A little more
 
@@ -83,11 +84,9 @@ Expected June 2027 · CGPA **8.85 / 10**
 
 ## Links
 
-<!-- Replace the placeholder URLs below (Portfolio and X) with your live links. -->
-
 | Where | Link |
 | --- | --- |
-| Portfolio | [https://myselfyaatharth.vercel.app](https://your-portfolio-link.com) |
+| Portfolio | [https://myselfyaatharth.vercel.app](https://myselfyaatharth.vercel.app) |
 | GitHub | [github.com/yaatharth754](https://github.com/yaatharth754) |
 | LinkedIn | [linkedin.com/in/yaatharth754](https://www.linkedin.com/in/yaatharth754) |
 | Email | [yaatharth754@gmail.com](mailto:yaatharth754@gmail.com) |

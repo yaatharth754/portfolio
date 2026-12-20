@@ -34,7 +34,7 @@ export default function About() {
             </Reveal>
 
             <div className="about__copy">
-              <Reveal className="about__manifesto" delay={0.05}>
+              <Reveal className="about__manifesto">
                 <p className="about__lede">
                   I&apos;m Yaatharth Bawankar — a Computer Science Engineering student who
                   learns by making the thing rather than talking about the thing.
@@ -43,14 +43,14 @@ export default function About() {
               </Reveal>
 
               <div className="about__paragraphs">
-                {profile.intro.map((paragraph, index) => (
-                  <Reveal key={paragraph} delay={0.05 + index * 0.05}>
+                {profile.intro.map((paragraph) => (
+                  <Reveal key={paragraph}>
                     <p>{paragraph}</p>
                   </Reveal>
                 ))}
               </div>
 
-              <Reveal className="about__facts" delay={0.1}>
+              <Reveal className="about__facts">
                 <dl>
                   {facts.map((fact) => (
                     <div className="about__fact" key={fact.label}>
@@ -65,7 +65,7 @@ export default function About() {
                 </div>
               </Reveal>
 
-              <Reveal className="about__cta" delay={0.12}>
+              <Reveal className="about__cta">
                 <a className="text-link" href={profile.resume} download={profile.resumeName}>
                   <span>Read the one-page resume</span>
                   <ArrowUpRight size={15} strokeWidth={1.6} aria-hidden="true" />

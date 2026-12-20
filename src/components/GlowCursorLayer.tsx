@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import GlowCursor from './GlowCursor';
 import { useMediaQuery } from '../hooks/useMediaQuery';
@@ -6,20 +6,26 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 /**
  * Full-viewport GlowCursor layer. Only active for fine pointers and when the
- * visitor has not asked for reduced motion; the native cursor is hidden so the
- * glow becomes the pointer.
+ * visitor has not asked for reduced motion. The native cursor is hidden only
+ * after the glow reports that WebGL initialised — without that signal a
+ * machine with no WebGL2 would be left with no visible pointer at all.
  */
 export default function GlowCursorLayer() {
   const finePointer = useMediaQuery('(pointer: fine)');
   const reducedMotion = usePrefersReducedMotion();
   const active = finePointer && !reducedMotion;
+  const [glowReady, setGlowReady] = useState(false);
 
   useEffect(() => {
-    if (!active) return;
+    if (!active) {
+      setGlowReady(false);
+      return;
+    }
+    if (!glowReady) return;
     const root = document.documentElement;
     root.classList.add('glow-cursor-on');
     return () => root.classList.remove('glow-cursor-on');
-  }, [active]);
+  }, [active, glowReady]);
 
   if (!active) return null;
 
@@ -37,6 +43,7 @@ export default function GlowCursorLayer() {
       followSpeed={0.6}
       clickBurst
       theme="dark"
+      onReady={setGlowReady}
     />,
     document.body
   );

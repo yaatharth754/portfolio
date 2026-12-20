@@ -19,6 +19,14 @@ export default function ProjectCarousel({ onSelectProject }: ProjectCarouselProp
   const [activeIndex, setActiveIndex] = useState(0);
   /* Bumped by manual navigation so the autoplay countdown restarts fresh. */
   const [restartKey, setRestartKey] = useState(0);
+  /* Autoplay is suspended while the pointer is over the carousel, while focus
+     is inside it, or while the tab is hidden (WCAG 2.2.2 pause mechanism).
+     Kept as separate flags so one condition ending never cancels another —
+     e.g. the pointer leaving must not resume while focus is still inside. */
+  const [pointerOver, setPointerOver] = useState(false);
+  const [focusWithin, setFocusWithin] = useState(false);
+  const [tabHidden, setTabHidden] = useState(false);
+  const paused = pointerOver || focusWithin || tabHidden;
   const stageRef = useRef<HTMLDivElement>(null);
   /* Used only to skip the slide animation while the section is off-screen.
      Autoplay itself keeps running from page load, so the carousel is already
@@ -41,16 +49,23 @@ export default function ProjectCarousel({ onSelectProject }: ProjectCarouselProp
     setActiveIndex(index);
   };
 
-  /* Autoplay runs continuously — hover never pauses it, and it starts on page
-     load rather than waiting for the section to scroll into view or for the
-     pointer to move. Only reduced-motion turns it off. */
+  /* Autoplay starts on page load rather than waiting for the section to scroll
+     into view or for the pointer to move. It suspends on hover, while focus is
+     inside the carousel, and while the tab is hidden. Only reduced-motion
+     turns it off completely. */
   useEffect(() => {
-    if (!isAutoRunning) return;
+    if (!isAutoRunning || paused) return;
     const timer = window.setInterval(() => {
       setActiveIndex((index) => (index + 1) % projects.length);
     }, AUTO_MS);
     return () => window.clearInterval(timer);
-  }, [isAutoRunning, restartKey]);
+  }, [isAutoRunning, restartKey, paused]);
+
+  useEffect(() => {
+    const onVisibility = () => setTabHidden(document.hidden);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, []);
 
   const dragStart = useRef<{ x: number; y: number; id: number } | null>(null);
   const suppressClick = useRef(false);
@@ -85,10 +100,18 @@ export default function ProjectCarousel({ onSelectProject }: ProjectCarouselProp
 
   return (
     <div
-      className="project-carousel"
+      className={`project-carousel${paused ? ' is-paused' : ''}`}
       role="region"
       aria-roledescription="carousel"
       aria-label="Selected project gallery"
+      onPointerEnter={() => setPointerOver(true)}
+      onPointerLeave={() => setPointerOver(false)}
+      onFocus={() => setFocusWithin(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setFocusWithin(false);
+        }
+      }}
       onKeyDown={(event) => {
         if (event.key === 'ArrowLeft') {
           event.preventDefault();

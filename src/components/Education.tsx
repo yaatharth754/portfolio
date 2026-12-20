@@ -48,7 +48,6 @@ export default function Education() {
             {education.map((item, index) => (
               <Reveal
                 className={`education-entry${item.current ? ' is-current' : ''}`}
-                delay={index * 0.05}
                 key={item.institution}
               >
                 <span className="education-entry__marker" aria-hidden="true">
@@ -66,7 +65,7 @@ export default function Education() {
           </div>
 
           <aside className="education__aside">
-            <Reveal className="education__grade" delay={0.06}>
+            <Reveal className="education__grade">
               <span className="micro-label">Current standing</span>
               <div className="education__grade-value">
                 <span>8.85</span>
@@ -80,7 +79,7 @@ export default function Education() {
               </div>
             </Reveal>
 
-            <Reveal className="education__aside-note" delay={0.1}>
+            <Reveal className="education__aside-note">
               <p>
                 The classroom gives me the fundamentals. The projects give me the
                 questions worth bringing back to it.

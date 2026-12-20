@@ -46,7 +46,7 @@ export default function Experience() {
             />
 
             {practicalExperience.map((item, index) => (
-              <Reveal className="timeline-entry" delay={index * 0.05} key={item.project}>
+              <Reveal className="timeline-entry" key={item.project}>
                 <span className="timeline-entry__marker" aria-hidden="true" />
                 <div className="timeline-entry__meta">
                   <span className="timeline-entry__period">{item.period}</span>
@@ -65,9 +65,9 @@ export default function Experience() {
           </div>
 
           <aside className="experience__aside">
-            <Reveal className="experience__status" delay={0.05}>
+            <Reveal className="experience__status">
               <div className="experience__status-top">
-                <span className="status-dot status-dot--pink" aria-hidden="true" />
+                <span className="status-dot status-dot--neon" aria-hidden="true" />
                 <span className="micro-label">Currently</span>
               </div>
               <p className="experience__status-title">{profile.availability}</p>
@@ -82,7 +82,7 @@ export default function Experience() {
               </div>
             </Reveal>
 
-            <Reveal className="experience__certs" delay={0.1}>
+            <Reveal className="experience__certs">
               <div className="experience__certs-head">
                 <span className="micro-label">Certifications &amp; achievements</span>
                 <span className="experience__certs-count">
@@ -102,7 +102,7 @@ export default function Experience() {
               </ul>
             </Reveal>
 
-            <Reveal className="experience__note" delay={0.12}>
+            <Reveal className="experience__note">
               <p>
                 Open to internships and collaborative work. Every claim on this
                 page is traceable to a project, a programme, or a result.

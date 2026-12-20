@@ -19,10 +19,6 @@
     grid-template-columns: minmax(0, 1fr) minmax(260px, 310px);
   }
 
-  .hero-orbit {
-    width: min(100%, 196px);
-  }
-
   .project-card-slot {
     width: min(500px, 48vw);
   }
@@ -112,21 +108,6 @@
     padding-top: 1.45rem;
   }
 
-  .hero-orbit {
-    width: 142px;
-    margin-bottom: 0;
-    flex: 0 0 auto;
-  }
-
-  .hero__actions {
-    flex: 1;
-    min-width: min(100%, 300px);
-  }
-
-  .hero__resume-link {
-    margin-top: 0;
-  }
-
   .hero__footer {
     margin-top: 2rem;
   }
@@ -155,24 +136,6 @@
   .about__grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.8rem;
-  }
-
-  .about__right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    max-width: 500px;
-    padding-top: 0;
-  }
-
-  .about__aside-note {
-    margin-top: 1.6rem;
-  }
-
-  .logo-frame {
-    width: 100%;
-    max-width: 440px;
-    margin-inline: 0;
   }
 
   .about__facts dl {
@@ -292,34 +255,6 @@
 
   .hero__aside {
     gap: 1rem 1.2rem;
-  }
-
-  .hero-orbit {
-    width: 112px;
-  }
-
-  .hero-orbit__center span {
-    font-size: 2.3rem;
-  }
-
-  .hero-orbit__center small {
-    font-size: 0.38rem;
-    margin-top: 0.4rem;
-  }
-
-  .hero__actions {
-    gap: 0.5rem;
-  }
-
-  .hero__actions .btn {
-    min-height: 44px;
-    padding-inline: 1.05rem;
-    font-size: 0.55rem;
-  }
-
-  .hero__resume-link {
-    flex-basis: 100%;
-    margin-top: 0.2rem;
   }
 
   .hero__footer {
@@ -516,26 +451,6 @@
     display: block;
   }
 
-  .hero-orbit {
-    display: none;
-  }
-
-  .hero__actions {
-    gap: 0.45rem;
-  }
-
-  .hero__actions .btn--solid {
-    flex: 1 1 auto;
-  }
-
-  .hero__actions .btn--outline {
-    flex: 1 1 auto;
-  }
-
-  .hero__resume-link {
-    flex-basis: auto;
-  }
-
   .hero__folio {
     display: none;
   }
@@ -677,10 +592,6 @@
     gap: 0.8rem;
   }
 
-  .logo-frame__caption {
-    font-size: 0.7rem;
-  }
-
   .timeline-entry,
   .education-entry {
     padding-left: 2rem;
@@ -749,14 +660,6 @@
     line-height: 1.7;
   }
 
-  .hero__actions .btn {
-    flex: 1 1 100%;
-  }
-
-  .hero__resume-link {
-    justify-content: flex-start;
-  }
-
   .section {
     padding-block: 3.5rem;
   }
@@ -795,12 +698,6 @@
 
   .about__fact dd {
     text-align: right;
-  }
-
-  .logo-frame__label,
-  .logo-frame__base {
-    font-size: 0.36rem;
-    letter-spacing: 0.08em;
   }
 
   .project-carousel {
@@ -919,10 +816,6 @@
     margin-top: 1.8rem;
   }
 
-  .hero-orbit {
-    width: min(100%, 180px);
-    margin-bottom: 1.2rem;
-  }
 }
 
 @media (max-height: 620px) and (max-width: 980px) {

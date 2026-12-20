@@ -11,7 +11,7 @@ const GAP = 18;
 
 /**
  * The field-note card. Opened by the Y mark or the YAATHARTH frame, animated
- * with anime.js, and dismissed automatically after five seconds.
+ * with anime.js, and dismissed automatically after eight seconds.
  */
 export default function QuoteCard() {
   const cardRef = useRef<HTMLDivElement | null>(null);
@@ -42,18 +42,25 @@ export default function QuoteCard() {
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hideNow = () => setVisible(false);
+    /* Track every animation this effect starts so the cleanup can stop them;
+       otherwise the exit tween's onComplete could fire after unmount. */
+    const animations: Array<{ cancel: () => void }> = [];
 
     if (!reduce) {
-      animate(card, {
-        opacity: [0, 1],
-        scale: [0.9, 1],
-        y: [10, 0],
-        duration: 560,
-        ease: 'outExpo',
-      });
+      animations.push(
+        animate(card, {
+          opacity: [0, 1],
+          scale: [0.9, 1],
+          y: [10, 0],
+          duration: 560,
+          ease: 'outExpo',
+        }),
+      );
       const bar = barRef.current;
       if (bar) {
-        animate(bar, { scaleX: [1, 0], duration: VISIBLE_MS, ease: 'linear' });
+        animations.push(
+          animate(bar, { scaleX: [1, 0], duration: VISIBLE_MS, ease: 'linear' }),
+        );
       }
     } else {
       card.style.opacity = '1';
@@ -64,18 +71,21 @@ export default function QuoteCard() {
         hideNow();
         return;
       }
-      animate(card, {
-        opacity: [1, 0],
-        scale: [1, 0.96],
-        y: [0, -6],
-        duration: 320,
-        ease: 'inQuad',
-        onComplete: hideNow,
-      });
+      animations.push(
+        animate(card, {
+          opacity: [1, 0],
+          scale: [1, 0.96],
+          y: [0, -6],
+          duration: 320,
+          ease: 'inQuad',
+          onComplete: hideNow,
+        }),
+      );
     }, VISIBLE_MS);
 
     return () => {
       if (timerRef.current) window.clearTimeout(timerRef.current);
+      animations.forEach((animation) => animation.cancel());
     };
   }, [visible, point]);
 

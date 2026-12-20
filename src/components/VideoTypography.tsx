@@ -92,7 +92,9 @@ export default function VideoTypography() {
         strokeDashoffset: [TRACE_LENGTH, 0],
         duration: 1000,
         ease: 'inOutSine',
-        onComplete,
+        /* anime.js types its options as an index signature that rejects an
+           explicit `undefined`, so only forward the key when a callback exists. */
+        ...(onComplete ? { onComplete } : {}),
       });
 
     traceAnimations.current.push(
@@ -130,11 +132,14 @@ export default function VideoTypography() {
       const attempt = video.play();
       if (attempt) {
         attempt
-          .then(() => setState('playing'))
+          .then(() => {
+            // The promise can resolve after unmount; only update while attached.
+            if (figure.isConnected) setState('playing');
+          })
           .catch(() => {
             // Autoplay can be blocked by a low-power mode; the gradient fallback
             // still keeps the name legible.
-            setState('fallback');
+            if (figure.isConnected) setState('fallback');
           });
       }
     };
@@ -165,6 +170,16 @@ export default function VideoTypography() {
       video.pause();
     };
   }, [reduce]);
+
+  /* The border traces are started from event handlers, not an effect, so they
+     need their own unmount hook to stop in-flight animations. */
+  useEffect(
+    () => () => {
+      traceAnimations.current.forEach((animation) => animation.cancel());
+      traceAnimations.current = [];
+    },
+    [],
+  );
 
   return (
     <figure

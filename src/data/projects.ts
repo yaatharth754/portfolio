@@ -53,6 +53,8 @@ export const projects: Project[] = [
       'TypeScript',
       'Tailwind CSS',
       'Radix UI',
+      'Supabase',
+      'PostgreSQL',
       'Web Speech API',
       'MediaRecorder',
       'Groq Whisper',

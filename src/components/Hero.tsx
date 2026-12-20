@@ -75,7 +75,7 @@ export default function Hero() {
             <span className="hero__muted">Computer Science Engineering</span>
           </div>
           <p className="hero__availability">
-            <span className="status-dot status-dot--pink" aria-hidden="true" />
+            <span className="status-dot status-dot--neon" aria-hidden="true" />
             {profile.availability}
           </p>
         </div>

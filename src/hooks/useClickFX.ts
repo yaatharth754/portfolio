@@ -11,9 +11,15 @@ const CLICK_SELECTOR =
  */
 export function useClickFX() {
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reduce = reduceQuery.matches;
+
+    const onReduceChange = (event: MediaQueryListEvent) => {
+      reduce = event.matches;
+    };
 
     const onPointerDown = (event: PointerEvent) => {
+      if (reduce) return;
       if (event.button !== 0) return;
       const target = event.target;
       if (!(target instanceof Element)) return;
@@ -21,8 +27,12 @@ export function useClickFX() {
       spawnClickFX(event.clientX, event.clientY);
     };
 
+    reduceQuery.addEventListener('change', onReduceChange);
     document.addEventListener('pointerdown', onPointerDown, { passive: true });
-    return () => document.removeEventListener('pointerdown', onPointerDown);
+    return () => {
+      reduceQuery.removeEventListener('change', onReduceChange);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
   }, []);
 }
 

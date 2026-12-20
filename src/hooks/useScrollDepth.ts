@@ -19,12 +19,16 @@ export function useScrollDepth() {
       const depth = Number(el.dataset.depth) || 0;
       const root = el.closest<HTMLElement>('[data-depth-root]');
       const scoped = Boolean(root && root !== el);
+      /* Resolve the scroll target once: `scoped` is derived from `root`, but
+         TypeScript cannot narrow a nullable value through a boolean, so the
+         check is repeated here with an explicit non-null result. */
+      const scrollTarget = root && root !== el ? root : el;
 
       return animate(el, {
         y: [depth * 45, depth * -160],
         ease: 'linear',
         autoplay: onScroll({
-          target: scoped ? root : el,
+          target: scrollTarget,
           enter: scoped ? 'top top' : 'bottom top',
           leave: 'top bottom',
           sync: 0.35,

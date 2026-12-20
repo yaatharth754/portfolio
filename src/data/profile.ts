@@ -1,6 +1,8 @@
 /**
  * Single source of truth for all personal content.
- * Every professional fact below is taken from Yaatharth's resume.
+ * Professional history (roles, education, certifications) is taken from
+ * Yaatharth's resume. Project metrics (accuracy, FPS, latency) come from each
+ * project's own evaluation and are repeated in projects.ts and the README.
  * Update this file when the resume changes.
  */
 
@@ -193,7 +195,7 @@ export const practicalExperience = [
     highlights: [
       'Secured a place among the Top 500 Finalists at the Scaler × Wispr Flow Hackathon',
       'Implemented voice-based workflows for inventory management, billing, customer records, and sales tracking',
-      'Built with Next.js, TypeScript, Supabase, PostgreSQL, and the Web Speech API',
+      'Built with Next.js, TypeScript, Supabase, PostgreSQL, Web Speech API, MediaRecorder, and Groq Whisper',
     ],
   },
   {

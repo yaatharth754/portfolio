@@ -31,6 +31,9 @@ export interface GlowCursorProps {
   maxDevicePixelRatio?: number;
   /** Stops drawing new light while keeping what is already there. */
   enabled?: boolean;
+  /** Reports whether WebGL initialisation succeeded; false means the host
+      should keep the native cursor visible. */
+  onReady?: (ok: boolean) => void;
   children?: ReactNode;
   className?: string;
   style?: CSSProperties;

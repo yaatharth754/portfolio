@@ -105,7 +105,7 @@
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: var(--pink);
+  background: var(--neon);
   transform: translateX(-50%) scale(0);
   transition: transform 240ms var(--ease-out);
 }
@@ -144,8 +144,8 @@
 }
 
 .menu-button:hover {
-  border-color: var(--pink);
-  color: var(--pink);
+  border-color: var(--neon);
+  color: var(--neon);
 }
 
 /* ---------- Mobile menu ---------- */
@@ -203,7 +203,7 @@
 }
 
 .mobile-menu__links a.is-active span:nth-child(2) {
-  color: var(--pink);
+  color: var(--neon);
   font-style: italic;
 }
 
@@ -218,7 +218,7 @@
   font-family: var(--mono);
   font-size: 0.53rem;
   letter-spacing: 0.15em;
-  color: var(--pink);
+  color: var(--neon);
 }
 
 .mobile-menu__bottom {
@@ -249,8 +249,8 @@
 }
 
 .mobile-menu__socials a:hover {
-  border-color: var(--pink);
-  color: var(--pink);
+  border-color: var(--neon);
+  color: var(--neon);
 }
 
 /* ---------- Hero ---------- */
@@ -440,14 +440,14 @@
 }
 
 .hero__word--emphasis {
-  color: var(--pink);
+  color: var(--neon);
   font-style: italic;
   letter-spacing: -0.045em;
 }
 
 .hero__star-glyph {
   display: inline-flex;
-  color: var(--pink);
+  color: var(--neon);
   margin-left: 0.08em;
   transform-origin: 50% 50%;
 }
@@ -468,7 +468,7 @@
 }
 
 .hero__support-mark {
-  color: var(--pink);
+  color: var(--neon);
   font-size: 0.9rem;
   line-height: 1.7;
 }
@@ -478,132 +478,6 @@
   flex-direction: column;
   align-items: flex-start;
   padding-bottom: 0.4rem;
-}
-
-.hero-orbit {
-  position: relative;
-  width: min(100%, 224px);
-  aspect-ratio: 1;
-  margin-bottom: 1.7rem;
-}
-
-.hero-orbit__svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.hero-orbit__hair {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.16);
-  stroke-width: 0.8;
-}
-
-.hero-orbit__hair--dashed {
-  stroke-dasharray: 2 7;
-  stroke: rgba(255, 255, 255, 0.1);
-}
-
-.hero-orbit__arc {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.45);
-  stroke-width: 0.9;
-  stroke-dasharray: 74 240;
-  animation: orbit-dash 21s linear infinite;
-}
-
-.hero-orbit__arc--pink {
-  stroke: #05ff3ba6;
-  animation-duration: 27s;
-  animation-direction: reverse;
-}
-
-@keyframes orbit-dash {
-  to {
-    stroke-dashoffset: -628;
-  }
-}
-
-.hero-orbit__node {
-  fill: var(--white);
-}
-
-.hero-orbit__node--pink {
-  fill: var(--pink);
-}
-
-.hero-orbit__cross {
-  stroke: rgba(255, 255, 255, 0.28);
-  stroke-width: 0.8;
-}
-
-.hero-orbit__text {
-  fill: var(--muted);
-  font-family: var(--mono);
-  font-size: 7.2px;
-  letter-spacing: 0.33em;
-  text-transform: uppercase;
-}
-
-.hero-orbit__center {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.hero-orbit__center span {
-  margin-top: 0.24rem;
-  font-family: var(--display);
-  font-size: 3.1rem;
-  font-weight: 500;
-  line-height: 0.7;
-  color: var(--white);
-}
-
-.hero-orbit__center small {
-  margin-top: 0.6rem;
-  font-family: var(--mono);
-  font-size: 0.43rem;
-  letter-spacing: 0.2em;
-  color: var(--faint);
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  align-items: center;
-}
-
-.hero__resume-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-top: 0.55rem;
-  padding: 0.4rem 0;
-  font-family: var(--mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--mist);
-  border-bottom: 1px solid transparent;
-  transition: color 220ms var(--ease-soft), border-color 220ms var(--ease-soft);
-}
-
-.hero__resume-link:hover {
-  color: var(--pink);
-  border-bottom-color: var(--pink-line);
-}
-
-.hero__resume-meta {
-  font-size: 0.44rem;
-  padding: 0.16rem 0.3rem;
-  border: 1px solid var(--line);
-  color: var(--faint);
 }
 
 .hero__footer {
@@ -630,7 +504,7 @@
 }
 
 .scroll-cue:hover {
-  color: var(--pink);
+  color: var(--neon);
 }
 
 .scroll-cue__track {
@@ -648,7 +522,7 @@
   left: 0;
   width: 1px;
   height: 8px;
-  background: var(--pink);
+  background: var(--neon);
   animation: scroll-dot 2.6s var(--ease-soft) infinite;
 }
 
@@ -691,7 +565,7 @@
   font-family: var(--mono);
   font-size: 0.65rem;
   letter-spacing: 0.15em;
-  color: var(--pink);
+  color: var(--neon);
 }
 
 .section-heading__rule {
@@ -719,7 +593,7 @@
 }
 
 .section-heading__title em {
-  color: var(--pink);
+  color: var(--neon);
 }
 
 .section-heading__intro {

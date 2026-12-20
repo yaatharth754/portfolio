@@ -14,6 +14,7 @@ export default function ProjectDetailModal({ project, onClose }: ProjectDetailMo
   const reduce = useReducedMotion();
   const dialogRef = useFocusTrap<HTMLDivElement>(true, onClose);
   useLockBodyScroll(true);
+  const hasRepo = project.links.some((link) => /github\.com|gitlab\.com|bitbucket\.org/.test(link.href));
 
   return createPortal(
     <motion.div
@@ -120,13 +121,15 @@ export default function ProjectDetailModal({ project, onClose }: ProjectDetailMo
                   ))}
                 </div>
                 <p className="project-modal__source-note">
-                  Source repository is not publicly listed.
+                  {hasRepo
+                    ? 'Source repository is linked above.'
+                    : 'Source repository is not publicly listed.'}
                 </p>
               </div>
 
               <div className="project-modal__seal" aria-hidden="true">
                 <span>YB</span>
-                <small>BUILT / 0{project.index}</small>
+                <small>BUILT / {project.index}</small>
               </div>
             </aside>
           </div>

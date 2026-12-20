@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useRef } from 'react';
 
 import './GlowCursor.css';
@@ -313,6 +311,7 @@ const GlowCursor = ({
   blendMode,
   maxDevicePixelRatio = 2,
   enabled = true,
+  onReady,
   children,
   className = '',
   style,
@@ -348,10 +347,16 @@ const GlowCursor = ({
       depth: false,
       stencil: false
     });
-    if (!container || !canvas || !gl || !gl.getExtension('EXT_color_buffer_float')) return undefined;
+    if (!container || !canvas || !gl || !gl.getExtension('EXT_color_buffer_float')) {
+      onReady?.(false);
+      return undefined;
+    }
 
     const vertexShader = compile(gl, gl.VERTEX_SHADER, VERTEX);
-    if (!vertexShader) return undefined;
+    if (!vertexShader) {
+      onReady?.(false);
+      return undefined;
+    }
 
     const build = source => {
       const fragment = compile(gl, gl.FRAGMENT_SHADER, source);
@@ -388,7 +393,10 @@ const GlowCursor = ({
       up: build(UP),
       display: build(DISPLAY)
     };
-    if (Object.values(passes).some(pass => !pass)) return undefined;
+    if (Object.values(passes).some(pass => !pass)) {
+      onReady?.(false);
+      return undefined;
+    }
 
     const vao = gl.createVertexArray();
     const buffer = gl.createBuffer();
@@ -922,6 +930,9 @@ const GlowCursor = ({
     document.addEventListener('visibilitychange', onVisibility);
     resize();
     blank();
+    /* Everything compiled and the render loop is armed — the host may now
+       take over pointer presentation (hide the native cursor). */
+    onReady?.(true);
 
     return () => {
       alive = false;

@@ -33,7 +33,6 @@ export default function Skills() {
             return (
               <Reveal
                 className={`skill-card skill-card--${index + 1}`}
-                delay={index * 0.04}
                 key={group.title}
                 as="article"
               >
@@ -60,7 +59,7 @@ export default function Skills() {
           })}
         </div>
 
-        <Reveal className="skills__applied" delay={0.06}>
+        <Reveal className="skills__applied">
           <div className="skills__applied-head">
             <span className="micro-label">Also used across live projects</span>
             <span className="skills__applied-rule" aria-hidden="true" />
@@ -78,7 +77,7 @@ export default function Skills() {
           </ul>
         </Reveal>
 
-        <Reveal className="skills__note" delay={0.08}>
+        <Reveal className="skills__note">
           <p>
             Still learning, deliberately. The list grows when a project demands
             something new — not when a keyword becomes fashionable.

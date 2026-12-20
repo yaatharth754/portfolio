@@ -11,10 +11,6 @@ export function useActiveSection(ids: readonly string[], initial = 'home') {
 
     if (!elements.length) return;
 
-    const prefersReduced = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -45,10 +41,6 @@ export function useActiveSection(ids: readonly string[], initial = 'home') {
     });
     window.addEventListener('resize', requestUpdate);
     window.addEventListener('hashchange', requestUpdate);
-
-    if (prefersReduced) {
-      // The same listener works without motion; no extra behaviour needed.
-    }
 
     return () => {
       if (frame) window.cancelAnimationFrame(frame);

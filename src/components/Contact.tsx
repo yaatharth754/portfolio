@@ -67,10 +67,10 @@ export default function Contact() {
         </Reveal>
 
         <div className="contact__cards" aria-label="Ways to connect">
-          {cardDetails.map((card, index) => {
+          {cardDetails.map((card) => {
             const Icon = card.icon;
             return (
-              <Reveal className="contact__card-reveal" delay={index * 0.05} key={card.number}>
+              <Reveal className="contact__card-reveal" key={card.number}>
                 <a
                   className="contact-card"
                   href={card.href}

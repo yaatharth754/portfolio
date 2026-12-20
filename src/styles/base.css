@@ -10,9 +10,9 @@
   --ink-raised: #141517;
   --ink-raised-2: #1b1d1f;
   --white: #ffffff;
-  --pink: #05ff3b;
-  --pink-soft: #05ff3b1a;
-  --pink-line: #05ff3b6b;
+  --neon: #05ff3b;
+  --neon-soft: #05ff3b1a;
+  --neon-line: #05ff3b6b;
   --halo: #244c9a;
   --mist: #c7ccc5;
   --muted: #a0a79d;
@@ -64,7 +64,7 @@ body {
 
 body::selection,
 ::selection {
-  background: var(--pink);
+  background: var(--neon);
   color: var(--ink-deeper);
 }
 
@@ -126,7 +126,7 @@ address {
 }
 
 :focus-visible {
-  outline: 2px solid var(--pink);
+  outline: 2px solid var(--neon);
   outline-offset: 3px;
   border-radius: 3px;
 }
@@ -157,7 +157,7 @@ main:focus {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--pink);
+  background: var(--neon);
 }
 
 html {
@@ -185,7 +185,7 @@ html {
   left: 1rem;
   z-index: 2000;
   padding: 0.8rem 1.25rem;
-  background: var(--pink);
+  background: var(--neon);
   color: var(--ink-deeper);
   font-family: var(--mono);
   font-size: 0.68rem;
@@ -259,8 +259,8 @@ em {
 }
 
 .text-link:hover {
-  color: var(--pink);
-  border-color: var(--pink-line);
+  color: var(--neon);
+  border-color: var(--neon-line);
 }
 
 .text-link:hover svg {
@@ -280,8 +280,8 @@ em {
   animation: status-breathe 4s ease-in-out infinite;
 }
 
-.status-dot--pink {
-  background: var(--pink);
+.status-dot--neon {
+  background: var(--neon);
   box-shadow: 0 0 0 3px #05ff3b1a;
 }
 
@@ -331,7 +331,7 @@ em {
 }
 
 .btn--solid:hover {
-  background: var(--pink);
+  background: var(--neon);
   transform: translateY(-2px);
 }
 
@@ -346,8 +346,8 @@ em {
 }
 
 .btn--outline:hover {
-  border-color: var(--pink-line);
-  color: var(--pink);
+  border-color: var(--neon-line);
+  color: var(--neon);
   background: #05ff3b0a;
   transform: translateY(-2px);
 }
@@ -367,7 +367,7 @@ em {
   right: 0;
   z-index: 1200;
   height: 2px;
-  background: var(--pink);
+  background: var(--neon);
   transform-origin: 0 50%;
   pointer-events: none;
 }
